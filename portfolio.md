@@ -2,7 +2,7 @@
 # This repo's page on the portfolio site. `public` is the only switch: true lists it, false
 # keeps it off (the demo stays hosted either way). The portfolio repo pulls this file in with
 # scripts/sync-projects.sh; the other fields follow its project schema.
-public: false
+public: true
 aiGenerated: true
 title: "Chokepoints"
 description: "An interactive globe of the sea and air networks that move physical goods, and the fourteen narrow passages they run through: close one and see which lanes reroute, which are delayed and which strand"

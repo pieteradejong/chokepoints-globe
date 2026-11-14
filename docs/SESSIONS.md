@@ -2,6 +2,11 @@
 
 Newest first.
 
+## 2026-11-14 (later) — published to the portfolio
+
+On Pieter's "lets publish": `portfolio.md` set to `public: true`, and the GitHub description and
+homepage set. The astropieter sync and its push are recorded in that repo's log.
+
 ## 2026-11-14 — ready for a hosted demo and a portfolio page
 
 From the 2026-10-16 portfolio vet (workspace `TODO.md`): placeholder demo URL, missing preview
