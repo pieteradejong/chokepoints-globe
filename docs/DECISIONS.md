@@ -22,3 +22,9 @@ committed placeholder replaced at build time (the local file would carry a fake 
 and `== all green`, with the build stamped for the HEAD commit. Production is NOT YET checked:
 `curl -s https://chokepoints-globe.vercel.app | grep build-commit` should match the pushed SHA,
 and `curl -sI …/tools/check_land.py` should return 404 (`TODO.md`).
+**Verified (production, 2026-11-14, after pushing `cc9e051`):** `curl -s https://chokepoints-globe.vercel.app/ | grep build-commit`
+→ `content="cc9e05126b9236c32888f33bfcc2123ba6151ace"` (= HEAD); `/tools/check_land.py`,
+`/portfolio.md`, `/docs/chokepoints.md` → 404; `/preview.png`, `/vendor/three.min.js` → 200;
+`x-frame-options: DENY` and the CSP present; `gh run list --commit cc9e051` → `CI [push]`,
+`security [push]`, `CI [deployment_status]` (live) all `success`. Headless Chromium on the live URL,
+Hormuz closed → `{"errors":[]}`.

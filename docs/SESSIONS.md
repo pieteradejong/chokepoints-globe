@@ -19,5 +19,7 @@ image, wrong `tools/check_land.py` path, no CI `tests` job.
   poster image, framing forbidden).
 - `portfolio.md` staged with `public: false`.
 
-Verified: `./test.sh` → `== all green`. Unverified: everything on production. The push and
-`vercel-project init` wait for Pieter's OK (`TODO.md`).
+Verified: `./test.sh` → `== all green`. With Pieter's OK: `vercel-project init` (check: all 7 ✓)
+and push of `cc9e051`. Production serves that commit, with CI, security and live green and no page
+errors. The evidence is in DECISIONS #1. Open: the GitHub description/homepage, Pieter's
+`public: true`, and the three UX items (`TODO.md`).
