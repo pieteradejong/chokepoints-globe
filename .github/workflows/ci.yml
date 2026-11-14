@@ -1,0 +1,39 @@
+# CI, and the two halves of the deploy pipeline (dotfiles docs/deploy-pipeline.md):
+#
+#   tests  on every push and pull request: ./test.sh (shell, element ids, the land-crossing
+#          check over every lane, the Vercel build into a temp dir). Vercel's Deployment
+#          Checks hold production until this job and security.yml's two jobs are green, so
+#          keep the job name.
+#   live   after Vercel reports a production deployment: production serves the deployed
+#          commit (<meta name="build-commit">, stamped by scripts/vercel-build.sh).
+#
+# Vercel builds and deploys on its own (Git integration). No dependencies to install: the
+# runner's python3 and node are all test.sh needs.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    if: github.event_name != 'deployment_status'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./test.sh
+
+  live:
+    uses: pieteradejong/dotfiles/.github/workflows/vercel-live-reusable.yml@main
+    with:
+      site_url: https://chokepoints-globe.vercel.app
+      project: chokepoints-globe

@@ -5,7 +5,7 @@ the fourteen narrow passages they run through. Click a chokepoint and close it:
 lanes recolour by what happens to them, stranded vessels stop dead, and the
 alternative route — if there is one — draws itself.
 
-**[Live demo →](https://yoursite.com/chokepoints-globe/)**
+**[Live demo →](https://chokepoints-globe.vercel.app)**
 
 ![The globe with the Strait of Hormuz closed](docs/preview.png)
 
@@ -82,19 +82,23 @@ what actually matters at a chokepoint is whether anything can substitute for it.
 No build step. Open `index.html`, or serve the directory:
 
 ```
-python3 -m http.server 8000
+./run.sh            # http://localhost:8000
+./run.sh check      # the land-crossing check
+./test.sh           # everything CI runs
 ```
 
 three.js r128 is vendored in `vendor/`, so there are no network dependencies and
-it works offline.
+it works offline. Production is Vercel; how it deploys is in `deploying.md`.
 
 ## Layout
 
 ```
-index.html              the whole app — scene, data, UI
-vendor/three.min.js     r128, vendored deliberately
-docs/chokepoints.md     why each passage matters, and current status
-tools/check_land.py     run after touching any lane
+index.html                the whole app — scene, data, UI
+vendor/three.min.js       r128, vendored deliberately
+docs/chokepoints.md       why each passage matters, and current status
+docs/preview.png          og:image and the README picture
+tools/check_land.py       run after touching any lane
+scripts/vercel-build.sh   Vercel build: copies the site to dist/, stamps the commit
 ```
 
 The single file is right for deployment and awkward past ~2,000 lines. The

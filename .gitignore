@@ -30,3 +30,7 @@ venv/
 
 # Logs
 *.log
+
+# Build output and Vercel link (scripts/vercel-build.sh, vercel-project init)
+dist/
+.vercel/

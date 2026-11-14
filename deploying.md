@@ -1,9 +1,15 @@
 # Deploying
 
-`index.html` is one file with no build step and one external dependency
-(three.js r128 from cdnjs). That's deliberate — it means deployment is a copy
-command, and it means the thing still works in five years when whatever
-bundler you'd have used has been abandoned.
+`index.html` is one file with no bundler and no external requests: three.js
+r128 is vendored in `vendor/`. That's deliberate — it means deployment is a
+copy, and it means the thing still works in five years when whatever bundler
+you'd have used has been abandoned.
+
+The production deploy is Vercel (`vercel.json`). Its build command,
+`scripts/vercel-build.sh`, copies only `index.html`, `vendor/` and
+`docs/preview.png` into `dist/` and stamps the deployed commit into
+`<meta name="build-commit">`, which CI's `live` job checks. `tools/` and the
+notes never reach the host (`docs/DECISIONS.md` #1).
 
 ## The quickest path
 
@@ -20,23 +26,21 @@ Drop the file in any static host. All of these work with zero configuration:
 Rename to `index.html` if it's the whole site, or keep the name and link to it
 from your portfolio.
 
-## Before you ship
+## Poster image
 
-**Add a poster image.** WebGL takes a moment to initialise, and social cards and
-portfolio thumbnails need a static image regardless. Screenshot the globe with
-the Hormuz closure active — the red stranded lanes read well at thumbnail size —
-and add:
-
-```html
-<meta property="og:image" content="https://yoursite.com/preview.png">
-<meta name="twitter:card" content="summary_large_image">
-```
-
-The `og:title` and `og:description` tags are already in the file.
+WebGL takes a moment to initialise, and social cards and portfolio thumbnails
+need a static image regardless. `docs/preview.png` is a 1200×630 screenshot of
+the globe with the Hormuz closure active (the red stranded lanes read well at
+thumbnail size). The build serves it as `/preview.png`, and `index.html` points
+`og:image` and `twitter:card` at it. Retake it after a visible change to the
+globe, at the same size.
 
 ## Embedding in a portfolio page
 
-If your portfolio is its own site, an iframe is the clean way in:
+The production headers forbid framing (`X-Frame-Options: DENY`,
+`frame-ancestors 'none'` in `vercel.json`), so the portfolio links to the demo
+rather than embedding it. To embed, first allow the portfolio's origin in
+`frame-ancestors` and drop `X-Frame-Options`. Then an iframe is the clean way in:
 
 ```html
 <iframe src="/index.html" title="Chokepoints"

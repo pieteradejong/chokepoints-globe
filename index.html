@@ -9,6 +9,13 @@
 <meta property="og:title" content="Chokepoints">
 <meta property="og:description" content="Fourteen passages world trade runs through. Close one and watch what strands.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://chokepoints-globe.vercel.app/">
+<meta property="og:image" content="https://chokepoints-globe.vercel.app/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The globe with the Strait of Hormuz closed: every Gulf lane stranded">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
 <style>
   :root{
     --ink:#14110E;
@@ -779,8 +786,9 @@ const ships  = fleet(seaNet,    900, 0x86e3de, 0.017, [0.010, 0.020]);
 const bulk   = fleet(energyNet, 500, 0xe8c98a, 0.019, [0.008, 0.015]);
 const planes = fleet(airNet,    700, 0xffb08a, 0.014, [0.055, 0.090]);
 world.add(ships.points, bulk.points, planes.points);
-document.getElementById('r-ship').textContent = ships.state.length;
-document.getElementById('r-bulk').textContent = bulk.state.length;
+// "Vessels" is both sea fleets; the footer has no separate bulk readout, and writing to the
+// missing #r-bulk threw here and stopped everything below (controls, picking, the loop).
+document.getElementById('r-ship').textContent = ships.state.length + bulk.state.length;
 document.getElementById('r-air').textContent  = planes.state.length;
 document.getElementById('c-sea').textContent    = seaNet.routes.length + ' lanes';
 document.getElementById('c-energy').textContent = energyNet.routes.length + ' lanes';
