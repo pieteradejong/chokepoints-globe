@@ -17,6 +17,7 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ### Changed
 - `check_land.py` moved to `tools/` and `chokepoints.md` to `docs/`, where the README and the
   script's own path logic expected them; `./run.sh check` works again.
+- `test.sh` runs on the verbose runner (dotfiles D111): preamble, [n/N] steps, last output lines, state emoji; `-v` streams (default under CI), `-q`, `--list`, `<step>`, `NO_EMOJI=1`.
 
 ### Fixed
 - The page stopped at load: the script wrote to a missing `#r-bulk` element and threw, so the
